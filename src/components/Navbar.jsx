@@ -1,7 +1,7 @@
 import { clsx } from 'clsx'
 import { Mail, Menu, Moon, Sun, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { email, navLinks, whatsappHref } from '../nav'
 import { useTheme } from '../useTheme'
 
@@ -10,6 +10,42 @@ const logoDark = '/Logo%20Navbar%20Oscuro%20-%20ChrisDev.png'
 const markLight = '/Logo%20Pesta%C3%B1a%20-%20ChrisDev.png'
 const markDark = '/Logo%20Pesta%C3%B1a%20Oscuro%20-%20ChrisDev.png'
 const lineTransition = { type: 'spring', stiffness: 480, damping: 38 }
+const scrollMarker = 104
+
+function resolveActiveSection() {
+  const atBottom =
+    window.scrollY + window.innerHeight >=
+    document.documentElement.scrollHeight - 24
+
+  if (atBottom) return navLinks[navLinks.length - 1].id
+
+  let current = navLinks[0].id
+  let nearestTop = Infinity
+
+  for (const link of navLinks) {
+    const section = document.getElementById(link.id)
+    if (!section) continue
+
+    const { top, bottom } = section.getBoundingClientRect()
+    if (bottom <= scrollMarker) continue
+
+    if (top < nearestTop) {
+      nearestTop = top
+      current = link.id
+    }
+  }
+
+  if (nearestTop === Infinity) {
+    for (let index = navLinks.length - 1; index >= 0; index -= 1) {
+      const section = document.getElementById(navLinks[index].id)
+      if (section && section.getBoundingClientRect().bottom > scrollMarker) {
+        return navLinks[index].id
+      }
+    }
+  }
+
+  return current
+}
 
 function WhatsAppIcon() {
   return (
@@ -26,7 +62,10 @@ function NavLink({ link, active, onSelect, layoutId, panel = false }) {
     <a
       href={`#${link.id}`}
       aria-current={active ? 'page' : undefined}
-      onClick={() => onSelect(link.id)}
+      onClick={(event) => {
+        event.preventDefault()
+        onSelect(link.id)
+      }}
       className={clsx(
         'relative flex items-center gap-2.5 rounded-md font-medium tracking-tight whitespace-nowrap transition-colors',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue',
@@ -114,26 +153,57 @@ export default function Navbar() {
   const [active, setActive] = useState('inicio')
   const [open, setOpen] = useState(false)
   const [copied, setCopied] = useState(false)
+  const pendingSection = useRef(null)
+  const scrollUnlockTimer = useRef(undefined)
+
+  const markActiveFromScroll = () => {
+    setActive(resolveActiveSection())
+  }
 
   useEffect(() => {
-    const sections = navLinks
-      .map((link) => document.getElementById(link.id))
-      .filter(Boolean)
-
-    const markActive = () => {
-      const marker = window.scrollY + 104
-      let current = sections[0]?.id ?? 'inicio'
-
-      for (const section of sections) {
-        if (section.offsetTop <= marker) current = section.id
-      }
-
-      setActive(current)
+    const releasePending = () => {
+      pendingSection.current = null
+      markActiveFromScroll()
     }
 
-    markActive()
-    window.addEventListener('scroll', markActive, { passive: true })
-    return () => window.removeEventListener('scroll', markActive)
+    const scheduleRelease = () => {
+      window.clearTimeout(scrollUnlockTimer.current)
+      scrollUnlockTimer.current = window.setTimeout(releasePending, 160)
+    }
+
+    const onScroll = () => {
+      if (pendingSection.current) {
+        setActive(pendingSection.current)
+        scheduleRelease()
+        return
+      }
+
+      markActiveFromScroll()
+    }
+
+    const onScrollEnd = () => {
+      if (pendingSection.current) releasePending()
+    }
+
+    const syncFromHash = () => {
+      const id = window.location.hash.replace('#', '')
+      if (navLinks.some((link) => link.id === id)) {
+        setActive(id)
+      }
+    }
+
+    syncFromHash()
+    markActiveFromScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('scrollend', onScrollEnd)
+    window.addEventListener('hashchange', syncFromHash)
+
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('scrollend', onScrollEnd)
+      window.removeEventListener('hashchange', syncFromHash)
+      window.clearTimeout(scrollUnlockTimer.current)
+    }
   }, [])
 
   useEffect(() => {
@@ -172,9 +242,15 @@ export default function Navbar() {
   }
 
   const select = (id) => {
+    pendingSection.current = id
     setActive(id)
     setOpen(false)
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+
+    const target = document.getElementById(id)
+    if (!target) return
+
+    window.history.replaceState(null, '', `#${id}`)
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
   return (
@@ -182,7 +258,10 @@ export default function Navbar() {
       <div className="grid h-20 grid-cols-[1fr_auto] items-center gap-3 px-4 sm:px-6 min-[1360px]:grid-cols-[1fr_auto_1fr] min-[1360px]:px-8">
         <a
           href="#inicio"
-          onClick={() => select('inicio')}
+          onClick={(event) => {
+            event.preventDefault()
+            select('inicio')
+          }}
           aria-label="Christhoper Sosa"
           className="flex w-fit items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue"
         >

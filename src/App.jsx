@@ -1,3 +1,4 @@
+import About from './components/About'
 import Footer from './components/Footer'
 import Hero from './components/Hero'
 import Navbar from './components/Navbar'
@@ -10,6 +11,7 @@ export default function App() {
       <main>
         {navLinks.map((section) => {
           if (section.id === 'inicio') return <Hero key="inicio" />
+          if (section.id === 'sobre-mi') return <About key="sobre-mi" />
 
           const Title = 'h2'
 
@@ -17,7 +19,7 @@ export default function App() {
             <section
               key={section.id}
               id={section.id}
-              className="band flex min-h-screen scroll-mt-20 flex-col justify-center border-b border-line px-6 py-24 min-[1360px]:px-10"
+              className="band scroll-mt-20 border-b border-line px-6 py-24 min-[1360px]:px-10"
             >
               <p className="text-sm font-medium tracking-tight text-blue">
                 {section.label}

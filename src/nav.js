@@ -20,8 +20,8 @@ export const navLinks = [
     id: 'sobre-mi',
     label: 'Sobre mí',
     icon: UserRound,
-    title: 'Sobre mí',
-    text: 'Egresado de Desarrollo de Software en SENATI.',
+    title: 'Desarrollo soluciones digitales que convierten ideas en proyectos reales.',
+    text: 'Desarrollo web, e-commerce, APIs y sistemas a medida. Los Olivos, Lima.',
   },
   {
     id: 'servicios',
