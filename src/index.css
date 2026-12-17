@@ -57,6 +57,50 @@ body {
   background: linear-gradient(180deg, var(--section-b) 0%, var(--section-a) 100%);
 }
 
+.hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      62% 78% at 86% 38%,
+      color-mix(in srgb, #1d4ed8 26%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(165deg, var(--section-a) 0%, var(--section-b) 72%);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--ink) 18%, transparent) 1.2px,
+    transparent 1.2px
+  );
+  background-size: 22px 22px;
+  mask-image: linear-gradient(105deg, transparent 0%, #000 42%, #000 100%);
+}
+
+.dark .hero {
+  background:
+    radial-gradient(
+      62% 78% at 86% 38%,
+      color-mix(in srgb, #1d4ed8 42%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(165deg, var(--section-a) 0%, var(--section-b) 72%);
+}
+
+.dark .hero::before {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--ink) 9%, transparent) 1.2px,
+    transparent 1.2px
+  );
+}
+
 ::selection {
   background: var(--color-blue);
   color: #fff;
