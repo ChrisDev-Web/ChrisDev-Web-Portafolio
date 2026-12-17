@@ -1,16 +1,33 @@
-# React + Vite
+# Christhoper Sosa
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portafolio personal. Desarrollador de software, egresado de SENATI.
 
-Currently, two official plugins are available:
+## Cómo está hecho
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+React 19 sobre Vite 8. En `vite.config.js` están el plugin de React, Tailwind CSS 4 y la compresión gzip del build.
 
-## React Compiler
+El resto del stack ya está instalado:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Interfaz: Motion, Lucide, Embla Carousel, Yet Another React Lightbox, Inter, Manrope y Plus Jakarta Sans.
+- Rutas y metadatos: React Router y React Helmet.
+- Formularios: React Hook Form, Zod y los resolvers de Hook Form.
+- Datos y estado: Axios, TanStack Query y Zustand.
+- 3D: Three.js, React Three Fiber y Drei.
+- Scroll, secciones y avisos: Lenis, React Intersection Observer, React CountUp y Sonner.
+- Utilidades: `clsx`, `tailwind-merge` y `date-fns`.
+- Código: ESLint y Prettier.
 
-## Expanding the ESLint configuration
+## Scripts
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+npm run dev
+npm run build
+npm run preview
+npm run lint
+```
+
+## Contacto
+
+Los Olivos, Lima, Perú.  
+chris.sosa.dev.23@gmail.com
